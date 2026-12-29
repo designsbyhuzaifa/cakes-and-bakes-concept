@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Walk in, an unofficial Cakes &amp; Bakes concept</title>
+<meta name="description" content="Scroll through the door of a 3D bakery. Cakes on the left, mithai on the right, hot snacks further in. An unofficial concept for Cakes &amp; Bakes, Lahore.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbfcff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a28c4'/%3E%3Cpath d='M8 27V15a8 8 0 0 1 16 0v12z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Damion&family=Hanken+Grotesk:wght@400..700&family=Hepta+Slab:wght@300..700&family=Noto+Nastaliq+Urdu:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="scene" role="img" aria-label="A blue and white bakery in 3D. Scrolling walks through the door and past the cakes, mithai and hot snacks counters to the till."></canvas>
+<div class="shade" aria-hidden="true"></div>
+<div id="tag" aria-hidden="true"><b></b><span></span></div>
+<div id="wait" role="status"><b>Cakes &amp; Bakes</b><i><u id="bar"></u></i></div>
+
+<header>
+  <a class="logo" href="#street">Cakes &amp; Bakes</a>
+  <nav aria-label="Shop"><a href="#cakes" data-tab="2">Cakes</a><a href="#mithai" data-tab="3">Mithai</a><a href="#hot-snacks" data-tab="4">Hot snacks</a><a href="#branches" data-tab="branches">Branches</a><a href="#about" data-tab="about">About</a></nav>
+  <a class="pill" href="#box" id="boxBtn">Box <span id="count">0</span></a>
+  <i class="walked" aria-hidden="true"></i>
+</header>
+
+<main id="film">
+  <section><div class="copy"><h1>Walk into Cakes &amp; Bakes</h1><p>Scroll to go through the door. Cakes are on the left, mithai on the right, and hot snacks further in.</p><a class="pill" href="#inside">Go in</a></div></section>
+  <section><div class="copy"><h2>Follow the blue line</h2><p>It runs past all three counters and ends at the till.</p></div></section>
+  <section><div class="copy"><h2>Cakes</h2><p>Choose one to see it up close and write a name on it.</p><ul class="pick" data-sec="0"></ul></div></section>
+  <section><div class="copy"><h2>Mithai</h2><p>Sold by weight, from 250 grams.</p><ul class="pick" data-sec="1"></ul></div></section>
+  <section><div class="copy"><h2>Hot snacks</h2><p>Savoury things from the oven.</p><ul class="pick" data-sec="2"></ul></div></section>
+  <section><div class="copy"><h2>The till</h2><p id="tillText"></p><div class="acts"><a class="pill" href="#box">Open your box</a><a class="quiet" href="#branches">Find a branch</a></div></div></section>
+</main>
+
+<section class="item" id="item" hidden>
+  <a class="quiet back" id="iBack"></a>
+  <h2 id="iName" tabindex="-1"></h2><p id="iText"></p>
+  <form id="nameForm"><label for="wish">Name or wish on the cake</label><input id="wish" type="text" maxlength="26" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="Happy Birthday"></form>
+  <div class="sizes" role="radiogroup" aria-label="Size" id="iSizes"></div>
+  <button class="pill" type="button" id="iAdd"></button>
+  <div class="walk"><button type="button" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><span id="iAt"></span><button type="button" id="next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+</section>
+
+<section class="side" id="boxPanel" hidden></section>
+
+<div class="panel deep" id="p-branches" hidden><h2>Seventy-three doors</h2><p class="lead" id="open"></p><label class="find"><span>Area or city</span><input id="find" type="search" autocomplete="off" placeholder="Johar Town"></label><p id="found" role="status"></p><ul id="doors"></ul></div>
+<div class="panel" id="p-about" hidden><h2>About this shop</h2><div class="cols">
+  <dl><div><dt>Scroll</dt><dd>Walks you through the shop. The arrow keys work too.</dd></div><div><dt>Drag</dt><dd>Looks around, or turns the item you are looking at.</dd></div><div><dt>Press</dt><dd>Picks something up from a counter.</dd></div><div><dt>Type</dt><dd>Pipes a name onto any of the six cakes, in English or Urdu.</dd></div></dl>
+  <div><h3>What is true</h3><p>The items, prices, opening hours and branches were read from the Cakes &amp; Bakes website in December 2026 and may have changed. This shop is imagined, and real branches look different.</p><p>This is an unofficial portfolio concept. It was not made for or approved by Cakes &amp; Bakes, and nothing can be ordered here.</p><p>Everything is drawn live in code, with no photos, video or 3D files.</p><p><a href="https://cakesandbakes.com/" rel="noopener">Go to the real Cakes &amp; Bakes website</a></p></div></div></div>
+<p id="live" class="sr" aria-live="polite"></p>
+<script type="module" src="main.js"></script>
+</body>
+</html>
