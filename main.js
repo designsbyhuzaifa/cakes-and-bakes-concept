@@ -91,9 +91,9 @@ let rw = 0; function resize() { if (innerWidth === rw && matchMedia('(pointer:co
   history.scrollRestoration = 'manual'; const bar = v => { $('#bar').style.transform = `scaleX(${v})`; return new Promise(r => setTimeout(r)); };
   try {
     await bar(.1); await Promise.race([Promise.all([['600 40px "Hepta Slab"', 'Cakes'], ['500 40px "Hepta Slab"', 'Cakes'], ['40px Damion', 'Aa'], ['700 40px "Noto Nastaliq Urdu"', 'سالگرہ مبارک']].map(([f, t]) => document.fonts.load(f, t))), new Promise(r => setTimeout(r, 6000))]);
-    await bar(.25); world = new World($('#scene')); await bar(.5); world.resize(); measure(); rw = innerWidth; root.classList.add('warming'); await bar(.95); await world.warm(); root.classList.remove('warming');
-    for (const k of [0, 2, 3, 4, 5, 1]) { world.tick(.016, k, true); world.dirty = 3; await bar(.96); } world.k = null; world.door = 0;
-    window.__o = { world, STOPS, get q() { return q; }, get goal() { return goal; }, get route() { return route; }, get box() { return box; }, jump, stops: () => stops }; go(); read(); q = goal; requestAnimationFrame(t => { last = t; frame(t); }); await bar(1); root.classList.add('ready'); addEventListener('resize', resize);
+    await bar(.25); const w = new World($('#scene')); await w.make(bar); world = w; world.resize(); measure(); rw = innerWidth; root.classList.add('warming'); await bar(.95); await world.warm(); root.classList.remove('warming');
+    world.tick(.016, 0, true); world.dirty = 3; world.k = null; world.door = 0;
+    window.__o = { world, STOPS, get q() { return q; }, get goal() { return goal; }, get route() { return route; }, get box() { return box; }, jump, stops: () => stops }; go(); read(); q = goal; requestAnimationFrame(t => { last = t; frame(t); }); await bar(1); root.classList.add('ready'); addEventListener('resize', resize); setTimeout(() => world.later().catch(console.error), 900);
     $('#scene').addEventListener('webglcontextlost', e => e.preventDefault()); $('#scene').addEventListener('webglcontextrestored', () => location.reload());
   } catch (e) { console.error(e); world = null; root.classList.add('no3d'); go(); }
 })();
